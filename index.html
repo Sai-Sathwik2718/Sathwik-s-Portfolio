@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Poduri Sesha Sai Sathwik â€“ Data & AI Enthusiast, Full Stack Developer, and Data Analytics learner. Explore my projects, skills, and experience." />
+    <title>Sathwik | Data & AI Developer Portfolio</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- Particle Canvas -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav id="navbar" class="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">
+                <span class="logo-bracket">&lt;</span>Sathwik<span class="logo-bracket">/&gt;</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#certifications" class="nav-link">Certs</a></li>
+                <li><a href="#contact" class="nav-link nav-cta">Contact</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ========== HERO ========== -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge reveal">
+                <span class="badge-dot"></span>
+                Available for Opportunities
+            </div>
+            <h1 class="hero-name reveal">
+                Poduri Sesha<br />
+                <span class="name-highlight">Sai Sathwik</span>
+            </h1>
+            <p class="hero-title reveal">
+                <span class="typed-text" id="typed-text"></span><span class="cursor">|</span>
+            </p>
+            <p class="hero-tagline reveal">
+                Building intelligent systems, scalable data pipelines,<br class="desktop-br" />
+                and real-world software solutions.
+            </p>
+            <div class="hero-buttons reveal">
+                <a href="#projects" class="btn btn-primary">
+                    <i class="fas fa-rocket"></i> View Projects
+                </a>
+                <a href="#contact" class="btn btn-ghost">
+                    <i class="fas fa-paper-plane"></i> Contact
+                </a>
+            </div>
+            <div class="hero-stats reveal">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="3">0</span>
+                    <span class="stat-label">Projects</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="3">0</span>
+                    <span class="stat-label">Certifications</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="1">0</span>
+                    <span class="stat-label">Internship</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual reveal">
+            <div class="orbit-container">
+                <div class="center-sphere">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="orbit orbit-1">
+                    <div class="orbit-icon" style="--delay:0s"><i class="fab fa-python"></i></div>
+                </div>
+                <div class="orbit orbit-2">
+                    <div class="orbit-icon" style="--delay:-3s"><i class="fas fa-database"></i></div>
+                </div>
+                <div class="orbit orbit-3">
+                    <div class="orbit-icon" style="--delay:-6s"><i class="fab fa-java"></i></div>
+                </div>
+                <div class="orbit orbit-4">
+                    <div class="orbit-icon" style="--delay:-9s"><i class="fas fa-chart-line"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-line"></div>
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section id="about" class="section about">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">01. Introduction</span>
+                <h2 class="section-title">About <span class="accent-purple">Me</span></h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-image-wrapper reveal">
+                    <div class="about-image-container">
+                        <div class="image-glow"></div>
+                        <div class="about-avatar">
+                            <div class="avatar-inner">
+                                <img src="profile.png" alt="Poduri Sesha Sai Sathwik" class="avatar-photo" />
+                            </div>
+                            <div class="avatar-ring ring-1"></div>
+                            <div class="avatar-ring ring-2"></div>
+                        </div>
+                    </div>
+                    <div class="about-card glass-card">
+                        <div class="card-row">
+                            <i class="fas fa-graduation-cap accent-teal"></i>
+                            <span>BVRIT, Computer Science</span>
+                        </div>
+                        <div class="card-row">
+                            <i class="fas fa-map-marker-alt accent-purple"></i>
+                            <span>India</span>
+                        </div>
+                        <div class="card-row">
+                            <i class="fas fa-briefcase accent-amber"></i>
+                            <span>Open to Work</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-text reveal">
+                    <p class="about-lead">
+                        I'm a <span class="accent-purple">Computer Science student</span> at BVRIT with a deep passion
+                        for transforming raw data into actionable insights and building intelligent software systems.
+                    </p>
+                    <p>
+                        My journey spans across <span class="accent-teal">Data Engineering</span>, <span
+                            class="accent-teal">Data Analytics</span>, and <span class="accent-teal">Full Stack
+                            Development</span> &mdash; crafting solutions that are not just functional, but meaningful.
+                    </p>
+                    <p>
+                        I've built <span class="accent-amber">AI chatbots</span>, data analytics dashboards,
+                        and production-ready web applications. I'm driven by curiosity and the belief
+                        that great software begins at the intersection of data and design.
+                    </p>
+                    <div class="about-keywords">
+                        <span class="keyword">Data Engineering</span>
+                        <span class="keyword">Data Analytics</span>
+                        <span class="keyword">Full Stack</span>
+                        <span class="keyword">AI Chatbots</span>
+                        <span class="keyword">SQL & Databases</span>
+                        <span class="keyword">Python</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SKILLS ========== -->
+    <section id="skills" class="section skills">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">02. Expertise</span>
+                <h2 class="section-title">Skills & <span class="accent-teal">Technologies</span></h2>
+            </div>
+            <div class="skills-grid">
+
+                <div class="skill-category glass-card reveal">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon" style="--color: #3B82F6">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>Programming</h3>
+                    </div>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <div class="skill-info"><span>Java</span><span>85%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" data-width="85" style="--color:#3B82F6"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info"><span>Python</span><span>82%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" data-width="82" style="--color:#3B82F6"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info"><span>C</span><span>75%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" data-width="75" style="--color:#3B82F6"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category glass-card reveal">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon" style="--color: #14B8A6">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h3>Web Development</h3>
+                    </div>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <div class="skill-info"><span>HTML</span><span>90%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" data-width="90" style="--color:#14B8A6"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info"><span>CSS</span><span>85%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" data-width="85" style="--color:#14B8A6"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info"><span>JavaScript</span><span>78%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" data-width="78" style="--color:#14B8A6"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category glass-card reveal">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon" style="--color: #F59E0B">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3>Data & Analytics</h3>
+                    </div>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <div class="skill-info"><span>Pandas</span><span>80%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" data-width="80" style="--color:#F59E0B"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info"><span>NumPy</span><span>78%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" data-width="78" style="--color:#F59E0B"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info"><span>Matplotlib</span><span>75%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" data-width="75" style="--color:#F59E0B"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category glass-card reveal">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon" style="--color: #EC4899">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3>Databases</h3>
+                    </div>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <div class="skill-info"><span>MySQL</span><span>82%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" data-width="82" style="--color:#EC4899"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info"><span>SQL Server</span><span>76%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" data-width="76" style="--color:#EC4899"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category glass-card reveal" style="grid-column: 1 / -1">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon" style="--color: #06B6D4">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3>Tools & Platforms</h3>
+                    </div>
+                    <div class="tools-grid">
+                        <div class="tool-badge"><i class="fab fa-git-alt"></i><span>Git</span></div>
+                        <div class="tool-badge"><i class="fab fa-github"></i><span>GitHub</span></div>
+                        <div class="tool-badge"><i class="fas fa-code"></i><span>VS Code</span></div>
+                        <div class="tool-badge"><i class="fas fa-cloud-upload-alt"></i><span>Vercel</span></div>
+                        <div class="tool-badge"><i class="fas fa-fire"></i><span>PySpark</span></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== EXPERIENCE ========== -->
+    <section id="experience" class="section experience">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">03. Career</span>
+                <h2 class="section-title">Work <span class="accent-amber">Experience</span></h2>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <div class="timeline-marker">
+                        <div class="marker-dot"></div>
+                        <div class="marker-line"></div>
+                    </div>
+                    <div class="timeline-card glass-card">
+                        <div class="timeline-header">
+                            <div>
+                                <h3 class="timeline-role">Data & AI Intern</h3>
+                                <p class="timeline-company"><i class="fas fa-building"></i> Coforge</p>
+                            </div>
+                            <div class="timeline-meta">
+                                <span class="timeline-badge">Internship</span>
+                                <span class="timeline-date"><i class="fas fa-calendar"></i> 2024</span>
+                            </div>
+                        </div>
+                        <ul class="timeline-points">
+                            <li>
+                                <i class="fas fa-angle-right accent-teal"></i>
+                                Built end-to-end <span class="accent-teal">OCR pipelines</span> for extracting
+                                structured data from scanned and handwritten documents using Python and computer vision
+                                techniques
+                            </li>
+                            <li>
+                                <i class="fas fa-angle-right accent-teal"></i>
+                                Implemented scalable <span class="accent-purple">PySpark preprocessing workflows</span>
+                                to handle large-scale document data with high efficiency
+                            </li>
+                            <li>
+                                <i class="fas fa-angle-right accent-teal"></i>
+                                Integrated OCR outputs with <span class="accent-amber">SQL-based analytics
+                                    systems</span>, enabling real-time querying and business intelligence dashboards
+                            </li>
+                        </ul>
+                        <div class="timeline-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">PySpark</span>
+                            <span class="tech-tag">OCR</span>
+                            <span class="tech-tag">SQL</span>
+                            <span class="tech-tag">Data Pipelines</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PROJECTS ========== -->
+    <section id="projects" class="section projects">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">04. Portfolio</span>
+                <h2 class="section-title">Featured <span class="accent-purple">Projects</span></h2>
+            </div>
+            <div class="projects-grid">
+
+                <!-- Project 1 -->
+                <div class="project-card glass-card reveal">
+                    <div class="project-glow" style="--glow: #3B82F6"></div>
+                    <div class="project-header">
+                        <div class="project-icon" style="--color: #3B82F6">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/sathwik24" target="_blank" rel="noopener noreferrer"
+                                class="project-link" title="GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">MindMate</h3>
+                        <p class="project-subtitle">AI Chatbot for Student Mental Health</p>
+                        <p class="project-description">
+                            An intelligent conversational AI chatbot designed to support student mental health. Uses NLP
+                            to provide empathetic responses, mood tracking, and mental wellness resources tailored for
+                            students.
+                        </p>
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-pill" style="--c: #3B82F6"><i class="fab fa-python"></i> Python</span>
+                        <span class="tech-pill" style="--c: #14B8A6"><i class="fas fa-robot"></i> NLP</span>
+                        <span class="tech-pill" style="--c: #F59E0B"><i class="fas fa-brain"></i> AI/ML</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card glass-card reveal">
+                    <div class="project-glow" style="--glow: #14B8A6"></div>
+                    <div class="project-header">
+                        <div class="project-icon" style="--color: #14B8A6">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/sathwik24" target="_blank" rel="noopener noreferrer"
+                                class="project-link" title="GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">BookReserve</h3>
+                        <p class="project-subtitle">Book Reservation System</p>
+                        <p class="project-description">
+                            A full-featured desktop application for library book management. Built with Java Swing for a
+                            rich GUI experience and JDBC for robust database operations including reservations, returns,
+                            and search.
+                        </p>
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-pill" style="--c: #14B8A6"><i class="fab fa-java"></i> Java</span>
+                        <span class="tech-pill" style="--c: #3B82F6"><i class="fas fa-desktop"></i> Swing</span>
+                        <span class="tech-pill" style="--c: #F59E0B"><i class="fas fa-database"></i> JDBC</span>
+                        <span class="tech-pill" style="--c: #EC4899"><i class="fas fa-server"></i> MySQL</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card glass-card reveal featured">
+                    <div class="project-glow" style="--glow: #F59E0B"></div>
+                    <div class="featured-badge">â­ Featured</div>
+                    <div class="project-header">
+                        <div class="project-icon" style="--color: #F59E0B">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/sathwik24" target="_blank" rel="noopener noreferrer"
+                                class="project-link" title="GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">DataVault</h3>
+                        <p class="project-subtitle">Data Warehouse Analytics System</p>
+                        <p class="project-description">
+                            An enterprise-grade data warehouse built on the Medallion Architecture (Bronze â†’ Silver
+                            â†’
+                            Gold layers). Enables structured analytics, incremental data loads, and BI-ready data marts
+                            for business intelligence.
+                        </p>
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-pill" style="--c: #F59E0B"><i class="fas fa-database"></i> SQL Server</span>
+                        <span class="tech-pill" style="--c: #3B82F6"><i class="fab fa-python"></i> Python</span>
+                        <span class="tech-pill" style="--c: #14B8A6"><i class="fas fa-layer-group"></i> Medallion</span>
+                        <span class="tech-pill" style="--c: #EC4899"><i class="fas fa-chart-pie"></i> Analytics</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CERTIFICATIONS ========== -->
+    <section id="certifications" class="section certifications">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">05. Achievements</span>
+                <h2 class="section-title"><span class="accent-teal">Certifications</span></h2>
+            </div>
+            <div class="certs-grid">
+
+                <div class="cert-card glass-card reveal">
+                    <div class="cert-icon" style="--color: #F59E0B">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="cert-content">
+                        <h3>Web Development Bootcamp</h3>
+                        <p class="cert-issuer"><i class="fas fa-certificate"></i> Udemy</p>
+                        <p class="cert-desc">Comprehensive full-stack web development covering HTML, CSS, JavaScript,
+                            Node.js and databases.</p>
+                    </div>
+                    <div class="cert-badge" style="--color: #F59E0B">Verified</div>
+                </div>
+
+                <div class="cert-card glass-card reveal">
+                    <div class="cert-icon" style="--color: #3B82F6">
+                        <i class="fab fa-java"></i>
+                    </div>
+                    <div class="cert-content">
+                        <h3>Java Programming</h3>
+                        <p class="cert-issuer"><i class="fas fa-certificate"></i> NPTEL</p>
+                        <p class="cert-desc">Rigorous government-certified course covering OOP, data structures, and
+                            algorithm design in Java.</p>
+                    </div>
+                    <div class="cert-badge" style="--color: #3B82F6">Verified</div>
+                </div>
+
+                <div class="cert-card glass-card reveal">
+                    <div class="cert-icon" style="--color: #14B8A6">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="cert-content">
+                        <h3>SQL Certification</h3>
+                        <p class="cert-issuer"><i class="fas fa-certificate"></i> HackerRank</p>
+                        <p class="cert-desc">Demonstrated SQL proficiency including complex queries, joins,
+                            aggregations, and database optimization.</p>
+                    </div>
+                    <div class="cert-badge" style="--color: #14B8A6">Verified</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section id="contact" class="section contact">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">06. Let's Connect</span>
+                <h2 class="section-title">Get In <span class="accent-amber">Touch</span></h2>
+            </div>
+            <div class="contact-wrapper reveal">
+                <div class="contact-text">
+                    <p>
+                        I'm actively seeking opportunities in <span class="accent-purple">Data Engineering</span>, <span
+                            class="accent-teal">AI/ML</span>, and <span class="accent-amber">Full Stack
+                            Development</span>. Whether you have a project idea, job opportunity, or just want to say
+                        hello â€” my inbox is always open!
+                    </p>
+                    <div class="contact-links">
+                        <a href="mailto:saisathwik558@gmail.com" class="contact-item" id="contact-email">
+                            <div class="contact-icon" style="--color: #3B82F6"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <span class="contact-label">Email</span>
+                                <span class="contact-value">saisathwik558@gmail.com</span>
+                            </div>
+                        </a>
+                        <a href="https://www.linkedin.com/in/sathwik180/" target="_blank" rel="noopener noreferrer"
+                            class="contact-item" id="contact-linkedin">
+                            <div class="contact-icon" style="--color: #14B8A6"><i class="fab fa-linkedin"></i></div>
+                            <div>
+                                <span class="contact-label">LinkedIn</span>
+                                <span class="contact-value">linkedin.com/in/sathwik180</span>
+                            </div>
+                        </a>
+                        <a href="https://github.com/Sai-Sathwik2718" target="_blank" rel="noopener noreferrer"
+                            class="contact-item" id="contact-github">
+                            <div class="contact-icon" style="--color: #F59E0B"><i class="fab fa-github"></i></div>
+                            <div>
+                                <span class="contact-label">GitHub</span>
+                                <span class="contact-value">github.com/Sai-Sathwik2718</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-visual">
+                    <div class="contact-card glass-card">
+                        <div class="contact-card-header">
+                            <div class="dot red"></div>
+                            <div class="dot yellow"></div>
+                            <div class="dot green"></div>
+                        </div>
+                        <pre class="contact-code"><code><span class="code-keyword">const</span> <span class="code-var">developer</span> = {
+  <span class="code-prop">name</span>: <span class="code-string">"Sathwik"</span>,
+  <span class="code-prop">role</span>: <span class="code-string">"Data & AI Dev"</span>,
+  <span class="code-prop">open</span>: <span class="code-bool">true</span>,
+  <span class="code-prop">skills</span>: [
+    <span class="code-string">"Python"</span>, <span class="code-string">"Java"</span>,
+    <span class="code-string">"SQL"</span>, <span class="code-string">"PySpark"</span>
+  ],
+  <span class="code-prop">contact</span>: <span class="code-fn">() =&gt;</span> {
+    <span class="code-keyword">return</span> <span class="code-string">"Let's build!"</span>
+  }
+};</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>Designed & Built with <span class="accent-purple">â™¥</span> by <span class="accent-teal">Poduri
+                        Sesha
+                        Sai Sathwik</span></p>
+                <p class="footer-sub">Â© 2024 All rights reserved.</p>
+            </div>
+            <a href="#hero" class="back-to-top" id="back-to-top" aria-label="Back to top">
+                <i class="fas fa-chevron-up"></i>
+            </a>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
