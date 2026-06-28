@@ -1,616 +1,574 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description"
-        content="Poduri Sesha Sai Sathwik â€“ Data & AI Enthusiast, Full Stack Developer, and Data Analytics learner. Explore my projects, skills, and experience." />
-    <title>Sathwik | Data & AI Developer Portfolio</title>
+        content="Poduri Sesha Sai Sathwik – Full-Stack AI & Software Engineer, Data Engineer. Specializing in autonomous AI agents, OCR pipelines, and scalable software systems." />
+    <title>Poduri Sesha Sai Sathwik | Full-Stack AI & Software Engineer</title>
 
-    <!-- Fonts -->
+    <!-- Google Fonts: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
-    <!-- Icons -->
+    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
-    <link rel="stylesheet" href="style.css" />
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            950: '#0B0F19',
+                            900: '#111827',
+                            850: '#161F32',
+                            800: '#1F2937',
+                            700: '#374151',
+                        },
+                        sky: {
+                            400: '#38BDF8',
+                            500: '#0EA5E9',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B0F19;
+            color: #94A3B8;
+            font-family: 'Inter', sans-serif;
+        }
+        ::selection {
+            background-color: rgba(56, 189, 248, 0.2);
+            color: #38BDF8;
+        }
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374151;
+        }
+    </style>
 </head>
 
-<body>
+<body class="bg-slate-950 text-slate-400 antialiased selection:bg-sky-500/20 selection:text-sky-400 min-h-screen flex flex-col">
 
-    <!-- Particle Canvas -->
-    <canvas id="particles-canvas"></canvas>
-
-    <!-- ========== NAVIGATION ========== -->
-    <nav id="navbar" class="navbar">
-        <div class="nav-container">
-            <a href="#hero" class="nav-logo">
-                <span class="logo-bracket">&lt;</span>Sathwik<span class="logo-bracket">/&gt;</span>
+    <!-- NAVIGATION -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-slate-950/80 border-b border-slate-900 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#hero" class="font-mono font-bold text-slate-100 text-base tracking-tight hover:text-sky-400 transition-colors">
+                sathwik<span class="text-sky-400">.dev</span>
             </a>
-            <ul class="nav-links" id="nav-links">
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#experience" class="nav-link">Experience</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#certifications" class="nav-link">Certs</a></li>
-                <li><a href="#contact" class="nav-link nav-cta">Contact</a></li>
-            </ul>
-            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </nav>
+            
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#about" class="text-slate-400 hover:text-slate-100 transition-colors">About</a>
+                <a href="#experience" class="text-slate-400 hover:text-slate-100 transition-colors">Experience</a>
+                <a href="#projects" class="text-slate-400 hover:text-slate-100 transition-colors">Projects</a>
+                <a href="#skills" class="text-slate-400 hover:text-slate-100 transition-colors">Skills</a>
+                <a href="#education" class="text-slate-400 hover:text-slate-100 transition-colors">Academics</a>
+            </nav>
 
-    <!-- ========== HERO ========== -->
-    <section id="hero" class="hero">
-        <div class="hero-content">
-            <div class="hero-badge reveal">
-                <span class="badge-dot"></span>
-                Available for Opportunities
-            </div>
-            <h1 class="hero-name reveal">
-                Poduri Sesha<br />
-                <span class="name-highlight">Sai Sathwik</span>
-            </h1>
-            <p class="hero-title reveal">
-                <span class="typed-text" id="typed-text"></span><span class="cursor">|</span>
-            </p>
-            <p class="hero-tagline reveal">
-                Building intelligent systems, scalable data pipelines,<br class="desktop-br" />
-                and real-world software solutions.
-            </p>
-            <div class="hero-buttons reveal">
-                <a href="#projects" class="btn btn-primary">
-                    <i class="fas fa-rocket"></i> View Projects
-                </a>
-                <a href="#contact" class="btn btn-ghost">
-                    <i class="fas fa-paper-plane"></i> Contact
+            <div class="flex items-center gap-4">
+                <a href="mailto:saisathwik558@gmail.com" class="font-mono text-xs text-sky-400 bg-sky-500/10 border border-sky-500/20 px-3.5 py-1.5 rounded-md hover:bg-sky-500/20 transition-all">
+                    Resume.pdf
                 </a>
             </div>
-            <div class="hero-stats reveal">
-                <div class="stat-item">
-                    <span class="stat-number" data-target="3">0</span>
-                    <span class="stat-label">Projects</span>
-                </div>
-                <div class="stat-divider"></div>
-                <div class="stat-item">
-                    <span class="stat-number" data-target="3">0</span>
-                    <span class="stat-label">Certifications</span>
-                </div>
-                <div class="stat-divider"></div>
-                <div class="stat-item">
-                    <span class="stat-number" data-target="1">0</span>
-                    <span class="stat-label">Internship</span>
-                </div>
-            </div>
         </div>
-        <div class="hero-visual reveal">
-            <div class="orbit-container">
-                <div class="center-sphere">
-                    <i class="fas fa-brain"></i>
-                </div>
-                <div class="orbit orbit-1">
-                    <div class="orbit-icon" style="--delay:0s"><i class="fab fa-python"></i></div>
-                </div>
-                <div class="orbit orbit-2">
-                    <div class="orbit-icon" style="--delay:-3s"><i class="fas fa-database"></i></div>
-                </div>
-                <div class="orbit orbit-3">
-                    <div class="orbit-icon" style="--delay:-6s"><i class="fab fa-java"></i></div>
-                </div>
-                <div class="orbit orbit-4">
-                    <div class="orbit-icon" style="--delay:-9s"><i class="fas fa-chart-line"></i></div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- HERO SECTION -->
+        <section id="hero" class="py-20 lg:py-28 border-b border-slate-900/60">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left Column: Copywriting -->
+                    <div class="lg:col-span-7">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-mono mb-6">
+                            <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span>
+                            Available for SWE, AI & Data Roles
+                        </div>
+                        
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-100 tracking-tight leading-[1.1] mb-4">
+                            Poduri Sesha<br />
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-slate-100 via-slate-200 to-slate-400">Sai Sathwik</span>
+                        </h1>
+                        
+                        <p class="text-lg sm:text-xl font-mono text-sky-400 mb-6">
+                            Full-Stack AI & Software Engineer
+                        </p>
+                        
+                        <p class="text-slate-400 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
+                            Architecting autonomous AI workflows, production-grade OCR data pipelines, and scalable software solutions. Specializing in bridging multi-agent systems with robust full-stack enterprise infrastructure.
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-4">
+                            <a href="#projects" class="px-5 py-2.5 rounded-lg bg-slate-100 text-slate-950 font-medium text-sm hover:bg-white transition-all shadow-sm flex items-center gap-2">
+                                <i class="fas fa-code text-xs"></i> View Work
+                            </a>
+                            <a href="https://github.com/Sai-Sathwik2718" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-800 font-medium text-sm hover:border-slate-700 hover:text-slate-100 transition-all flex items-center gap-2">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
+                            <a href="https://www.linkedin.com/in/sathwik180/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-lg text-slate-400 hover:text-sky-400 font-medium text-sm transition-colors flex items-center gap-2">
+                                <i class="fab fa-linkedin"></i> LinkedIn <i class="fas fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Clean Code Component -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-slate-900/70 border border-slate-800 rounded-xl overflow-hidden shadow-2xl">
+                            <div class="bg-slate-900 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-slate-800 border border-slate-700 inline-block"></span>
+                                    <span class="w-3 h-3 rounded-full bg-slate-800 border border-slate-700 inline-block"></span>
+                                    <span class="w-3 h-3 rounded-full bg-slate-800 border border-slate-700 inline-block"></span>
+                                </div>
+                                <span class="font-mono text-xs text-slate-400">agent_orchestrator.py</span>
+                            </div>
+                            <div class="p-5 font-mono text-xs sm:text-sm text-slate-300 leading-relaxed overflow-x-auto">
+                                <p><span class="text-sky-400">class</span> <span class="text-slate-100">AIEngineer</span>:</p>
+                                <p class="pl-4"><span class="text-sky-400">def</span> <span class="text-blue-400">__init__</span>(self):</p>
+                                <p class="pl-8 text-slate-400">self.name = <span class="text-emerald-400">"Sai Sathwik"</span></p>
+                                <p class="pl-8 text-slate-400">self.stack = [<span class="text-emerald-400">"Python"</span>, <span class="text-emerald-400">"React"</span>, <span class="text-emerald-400">"OpenClaw"</span>, <span class="text-emerald-400">"SQL"</span>]</p>
+                                <p class="pl-8 text-slate-400">self.cgpa = <span class="text-amber-400">9.09</span></p>
+                                <br />
+                                <p class="pl-4"><span class="text-sky-400">async def</span> <span class="text-blue-400">deploy_agent_workflow</span>(self):</p>
+                                <p class="pl-8 text-slate-400">pipeline = OpenClaw.Orchestrator()</p>
+                                <p class="pl-8 text-slate-400">await pipeline.execute_triage()</p>
+                                <p class="pl-8"><span class="text-sky-400">return</span> <span class="text-emerald-400">"Production Ready ✓"</span></p>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
-        </div>
-        <div class="scroll-indicator">
-            <div class="scroll-line"></div>
-            <span>Scroll</span>
-        </div>
-    </section>
+        </section>
 
-    <!-- ========== ABOUT ========== -->
-    <section id="about" class="section about">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-tag">01. Introduction</span>
-                <h2 class="section-title">About <span class="accent-purple">Me</span></h2>
-            </div>
-            <div class="about-grid">
-                <div class="about-image-wrapper reveal">
-                    <div class="about-image-container">
-                        <div class="image-glow"></div>
-                        <div class="about-avatar">
-                            <div class="avatar-inner">
-                                <img src="profile.png" alt="Poduri Sesha Sai Sathwik" class="avatar-photo" />
+        <!-- ABOUT SECTION -->
+        <section id="about" class="py-16 sm:py-20 border-b border-slate-900/60">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Profile Image Component -->
+                    <div class="lg:col-span-4 flex justify-center">
+                        <div class="relative group">
+                            <div class="absolute -inset-1 bg-gradient-to-r from-sky-500/20 to-blue-600/20 rounded-2xl blur-lg opacity-70 group-hover:opacity-100 transition duration-500"></div>
+                            <div class="relative bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden p-2 shadow-2xl">
+                                <img src="profile.png" alt="Poduri Sesha Sai Sathwik" class="w-64 h-64 sm:w-72 sm:h-72 object-cover object-top rounded-xl filter grayscale contrast-105 group-hover:grayscale-0 transition duration-500" />
+                                <div class="p-3 bg-slate-950/80 backdrop-blur-sm border-t border-slate-800/80 flex items-center justify-between mt-2 rounded-lg">
+                                    <span class="font-mono text-xs text-slate-300">Poduri Sathwik</span>
+                                    <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-mono text-[10px]">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Online
+                                    </span>
+                                </div>
                             </div>
-                            <div class="avatar-ring ring-1"></div>
-                            <div class="avatar-ring ring-2"></div>
                         </div>
                     </div>
-                    <div class="about-card glass-card">
-                        <div class="card-row">
-                            <i class="fas fa-graduation-cap accent-teal"></i>
-                            <span>BVRIT, Computer Science</span>
-                        </div>
-                        <div class="card-row">
-                            <i class="fas fa-map-marker-alt accent-purple"></i>
-                            <span>India</span>
-                        </div>
-                        <div class="card-row">
-                            <i class="fas fa-briefcase accent-amber"></i>
-                            <span>Open to Work</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-text reveal">
-                    <p class="about-lead">
-                        I'm a <span class="accent-purple">Computer Science student</span> at BVRIT with a deep passion
-                        for transforming raw data into actionable insights and building intelligent software systems.
-                    </p>
-                    <p>
-                        My journey spans across <span class="accent-teal">Data Engineering</span>, <span
-                            class="accent-teal">Data Analytics</span>, and <span class="accent-teal">Full Stack
-                            Development</span> &mdash; crafting solutions that are not just functional, but meaningful.
-                    </p>
-                    <p>
-                        I've built <span class="accent-amber">AI chatbots</span>, data analytics dashboards,
-                        and production-ready web applications. I'm driven by curiosity and the belief
-                        that great software begins at the intersection of data and design.
-                    </p>
-                    <div class="about-keywords">
-                        <span class="keyword">Data Engineering</span>
-                        <span class="keyword">Data Analytics</span>
-                        <span class="keyword">Full Stack</span>
-                        <span class="keyword">AI Chatbots</span>
-                        <span class="keyword">SQL & Databases</span>
-                        <span class="keyword">Python</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- ========== SKILLS ========== -->
-    <section id="skills" class="section skills">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-tag">02. Expertise</span>
-                <h2 class="section-title">Skills & <span class="accent-teal">Technologies</span></h2>
-            </div>
-            <div class="skills-grid">
-
-                <div class="skill-category glass-card reveal">
-                    <div class="skill-cat-header">
-                        <div class="skill-cat-icon" style="--color: #3B82F6">
-                            <i class="fas fa-code"></i>
-                        </div>
-                        <h3>Programming</h3>
-                    </div>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <div class="skill-info"><span>Java</span><span>85%</span></div>
-                            <div class="skill-bar">
-                                <div class="skill-fill" data-width="85" style="--color:#3B82F6"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span>Python</span><span>82%</span></div>
-                            <div class="skill-bar">
-                                <div class="skill-fill" data-width="82" style="--color:#3B82F6"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span>C</span><span>75%</span></div>
-                            <div class="skill-bar">
-                                <div class="skill-fill" data-width="75" style="--color:#3B82F6"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skill-category glass-card reveal">
-                    <div class="skill-cat-header">
-                        <div class="skill-cat-icon" style="--color: #14B8A6">
-                            <i class="fas fa-globe"></i>
-                        </div>
-                        <h3>Web Development</h3>
-                    </div>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <div class="skill-info"><span>HTML</span><span>90%</span></div>
-                            <div class="skill-bar">
-                                <div class="skill-fill" data-width="90" style="--color:#14B8A6"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span>CSS</span><span>85%</span></div>
-                            <div class="skill-bar">
-                                <div class="skill-fill" data-width="85" style="--color:#14B8A6"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span>JavaScript</span><span>78%</span></div>
-                            <div class="skill-bar">
-                                <div class="skill-fill" data-width="78" style="--color:#14B8A6"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skill-category glass-card reveal">
-                    <div class="skill-cat-header">
-                        <div class="skill-cat-icon" style="--color: #F59E0B">
-                            <i class="fas fa-chart-bar"></i>
-                        </div>
-                        <h3>Data & Analytics</h3>
-                    </div>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <div class="skill-info"><span>Pandas</span><span>80%</span></div>
-                            <div class="skill-bar">
-                                <div class="skill-fill" data-width="80" style="--color:#F59E0B"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span>NumPy</span><span>78%</span></div>
-                            <div class="skill-bar">
-                                <div class="skill-fill" data-width="78" style="--color:#F59E0B"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span>Matplotlib</span><span>75%</span></div>
-                            <div class="skill-bar">
-                                <div class="skill-fill" data-width="75" style="--color:#F59E0B"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skill-category glass-card reveal">
-                    <div class="skill-cat-header">
-                        <div class="skill-cat-icon" style="--color: #EC4899">
-                            <i class="fas fa-database"></i>
-                        </div>
-                        <h3>Databases</h3>
-                    </div>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <div class="skill-info"><span>MySQL</span><span>82%</span></div>
-                            <div class="skill-bar">
-                                <div class="skill-fill" data-width="82" style="--color:#EC4899"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span>SQL Server</span><span>76%</span></div>
-                            <div class="skill-bar">
-                                <div class="skill-fill" data-width="76" style="--color:#EC4899"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skill-category glass-card reveal" style="grid-column: 1 / -1">
-                    <div class="skill-cat-header">
-                        <div class="skill-cat-icon" style="--color: #06B6D4">
-                            <i class="fas fa-tools"></i>
-                        </div>
-                        <h3>Tools & Platforms</h3>
-                    </div>
-                    <div class="tools-grid">
-                        <div class="tool-badge"><i class="fab fa-git-alt"></i><span>Git</span></div>
-                        <div class="tool-badge"><i class="fab fa-github"></i><span>GitHub</span></div>
-                        <div class="tool-badge"><i class="fas fa-code"></i><span>VS Code</span></div>
-                        <div class="tool-badge"><i class="fas fa-cloud-upload-alt"></i><span>Vercel</span></div>
-                        <div class="tool-badge"><i class="fas fa-fire"></i><span>PySpark</span></div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== EXPERIENCE ========== -->
-    <section id="experience" class="section experience">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-tag">03. Career</span>
-                <h2 class="section-title">Work <span class="accent-amber">Experience</span></h2>
-            </div>
-            <div class="timeline">
-                <div class="timeline-item reveal">
-                    <div class="timeline-marker">
-                        <div class="marker-dot"></div>
-                        <div class="marker-line"></div>
-                    </div>
-                    <div class="timeline-card glass-card">
-                        <div class="timeline-header">
+                    <!-- Text Column -->
+                    <div class="lg:col-span-8">
+                        <h2 class="text-xs font-mono uppercase tracking-widest text-sky-400 mb-2">01. Overview</h2>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-slate-100 mb-6">Engineering Philosophy</h3>
+                        <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-6">
+                            I am a Computer Science undergraduate at BV Raju Institute of Technology (CGPA: 9.09/10) with direct industry internship experience building production AI workflows and scalable data infrastructure.
+                        </p>
+                        <p class="text-slate-400 text-base leading-relaxed mb-6">
+                            My technical work focuses on designing autonomous multi-agent systems, engineering computer vision OCR pipelines, and modeling enterprise Medallion Data Warehouses. I combine strong foundational computer science with modern full-stack tools to deliver clean, highly optimized software.
+                        </p>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-900 text-xs font-mono">
                             <div>
-                                <h3 class="timeline-role">Data & AI Intern</h3>
-                                <p class="timeline-company"><i class="fas fa-building"></i> Coforge</p>
+                                <span class="text-slate-400 block mb-1">Degree</span>
+                                <strong class="text-slate-200">B.Tech CSE</strong>
                             </div>
-                            <div class="timeline-meta">
-                                <span class="timeline-badge">Internship</span>
-                                <span class="timeline-date"><i class="fas fa-calendar"></i> 2024</span>
+                            <div>
+                                <span class="text-slate-400 block mb-1">Academic Performance</span>
+                                <strong class="text-sky-400">9.09 / 10 CGPA</strong>
+                            </div>
+                            <div>
+                                <span class="text-slate-400 block mb-1">Primary Roles</span>
+                                <strong class="text-slate-200">SWE / AI / Data</strong>
                             </div>
                         </div>
-                        <ul class="timeline-points">
-                            <li>
-                                <i class="fas fa-angle-right accent-teal"></i>
-                                Built end-to-end <span class="accent-teal">OCR pipelines</span> for extracting
-                                structured data from scanned and handwritten documents using Python and computer vision
-                                techniques
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- WORK EXPERIENCE SECTION -->
+        <section id="experience" class="py-20 border-b border-slate-900/60">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="mb-12">
+                    <h2 class="text-xs font-mono uppercase tracking-widest text-sky-400 mb-2">02. Career History</h2>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-slate-100">Work Experience</h3>
+                </div>
+
+                <div class="space-y-6">
+                    
+                    <!-- Capma.io Card -->
+                    <div class="bg-slate-900/40 border border-slate-800 rounded-xl p-6 sm:p-8 hover:border-slate-700 transition-all hover:shadow-[0_0_20px_rgba(56,189,248,0.03)] group">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h4 class="text-xl font-bold text-slate-100 group-hover:text-sky-400 transition-colors">AI Software Engineer Intern</h4>
+                                <p class="text-slate-400 font-medium text-sm mt-0.5">Capma.io</p>
+                            </div>
+                            <span class="font-mono text-xs text-slate-400 bg-slate-900 border border-slate-800 px-3 py-1 rounded-md self-start sm:self-center">
+                                May 2026 – Jun 2026
+                            </span>
+                        </div>
+
+                        <ul class="space-y-3 text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+                            <li class="flex items-start gap-3">
+                                <span class="text-sky-400 font-mono text-xs mt-1">01</span>
+                                <span><strong class="text-slate-100">Autonomous Agent Workflows:</strong> Architected and deployed an autonomous multi-agent AI orchestration pipeline using <code class="font-mono text-xs text-sky-400 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-800">OpenClaw</code> to automate brand research, email triage, outreach execution, and deal management workflows.</span>
                             </li>
-                            <li>
-                                <i class="fas fa-angle-right accent-teal"></i>
-                                Implemented scalable <span class="accent-purple">PySpark preprocessing workflows</span>
-                                to handle large-scale document data with high efficiency
+                            <li class="flex items-start gap-3">
+                                <span class="text-sky-400 font-mono text-xs mt-1">02</span>
+                                <span><strong class="text-slate-100">Full-Stack Dashboard Engineering:</strong> Engineered a real-time creator management dashboard utilizing <code class="font-mono text-xs text-sky-400 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-800">Next.js</code>, <code class="font-mono text-xs text-sky-400 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-800">MongoDB</code>, REST APIs, and JWT authentication for live campaign tracking.</span>
                             </li>
-                            <li>
-                                <i class="fas fa-angle-right accent-teal"></i>
-                                Integrated OCR outputs with <span class="accent-amber">SQL-based analytics
-                                    systems</span>, enabling real-time querying and business intelligence dashboards
+                            <li class="flex items-start gap-3">
+                                <span class="text-sky-400 font-mono text-xs mt-1">03</span>
+                                <span><strong class="text-slate-100">API Automation & Infrastructure:</strong> Integrated Slack and Gmail APIs for workflow automation, deployed containerized backend services on Linux VPS managed via PM2, and resolved production database synchronization issues.</span>
                             </li>
                         </ul>
-                        <div class="timeline-tech">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">PySpark</span>
-                            <span class="tech-tag">OCR</span>
-                            <span class="tech-tag">SQL</span>
-                            <span class="tech-tag">Data Pipelines</span>
+
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-800/60">
+                            <span class="font-mono text-xs text-slate-400 bg-slate-950 border border-slate-800/80 px-2.5 py-1 rounded-md">OpenClaw</span>
+                            <span class="font-mono text-xs text-slate-400 bg-slate-950 border border-slate-800/80 px-2.5 py-1 rounded-md">Next.js</span>
+                            <span class="font-mono text-xs text-slate-400 bg-slate-950 border border-slate-800/80 px-2.5 py-1 rounded-md">MongoDB</span>
+                            <span class="font-mono text-xs text-slate-400 bg-slate-950 border border-slate-800/80 px-2.5 py-1 rounded-md">REST APIs</span>
+                            <span class="font-mono text-xs text-slate-400 bg-slate-950 border border-slate-800/80 px-2.5 py-1 rounded-md">PM2 / Linux</span>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- ========== PROJECTS ========== -->
-    <section id="projects" class="section projects">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-tag">04. Portfolio</span>
-                <h2 class="section-title">Featured <span class="accent-purple">Projects</span></h2>
-            </div>
-            <div class="projects-grid">
-
-                <!-- Project 1 -->
-                <div class="project-card glass-card reveal">
-                    <div class="project-glow" style="--glow: #3B82F6"></div>
-                    <div class="project-header">
-                        <div class="project-icon" style="--color: #3B82F6">
-                            <i class="fas fa-brain"></i>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/sathwik24" target="_blank" rel="noopener noreferrer"
-                                class="project-link" title="GitHub">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">MindMate</h3>
-                        <p class="project-subtitle">AI Chatbot for Student Mental Health</p>
-                        <p class="project-description">
-                            An intelligent conversational AI chatbot designed to support student mental health. Uses NLP
-                            to provide empathetic responses, mood tracking, and mental wellness resources tailored for
-                            students.
-                        </p>
-                    </div>
-                    <div class="project-tech">
-                        <span class="tech-pill" style="--c: #3B82F6"><i class="fab fa-python"></i> Python</span>
-                        <span class="tech-pill" style="--c: #14B8A6"><i class="fas fa-robot"></i> NLP</span>
-                        <span class="tech-pill" style="--c: #F59E0B"><i class="fas fa-brain"></i> AI/ML</span>
-                    </div>
-                </div>
-
-                <!-- Project 2 -->
-                <div class="project-card glass-card reveal">
-                    <div class="project-glow" style="--glow: #14B8A6"></div>
-                    <div class="project-header">
-                        <div class="project-icon" style="--color: #14B8A6">
-                            <i class="fas fa-book-open"></i>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/sathwik24" target="_blank" rel="noopener noreferrer"
-                                class="project-link" title="GitHub">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">BookReserve</h3>
-                        <p class="project-subtitle">Book Reservation System</p>
-                        <p class="project-description">
-                            A full-featured desktop application for library book management. Built with Java Swing for a
-                            rich GUI experience and JDBC for robust database operations including reservations, returns,
-                            and search.
-                        </p>
-                    </div>
-                    <div class="project-tech">
-                        <span class="tech-pill" style="--c: #14B8A6"><i class="fab fa-java"></i> Java</span>
-                        <span class="tech-pill" style="--c: #3B82F6"><i class="fas fa-desktop"></i> Swing</span>
-                        <span class="tech-pill" style="--c: #F59E0B"><i class="fas fa-database"></i> JDBC</span>
-                        <span class="tech-pill" style="--c: #EC4899"><i class="fas fa-server"></i> MySQL</span>
-                    </div>
-                </div>
-
-                <!-- Project 3 -->
-                <div class="project-card glass-card reveal featured">
-                    <div class="project-glow" style="--glow: #F59E0B"></div>
-                    <div class="featured-badge">â­ Featured</div>
-                    <div class="project-header">
-                        <div class="project-icon" style="--color: #F59E0B">
-                            <i class="fas fa-layer-group"></i>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/sathwik24" target="_blank" rel="noopener noreferrer"
-                                class="project-link" title="GitHub">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">DataVault</h3>
-                        <p class="project-subtitle">Data Warehouse Analytics System</p>
-                        <p class="project-description">
-                            An enterprise-grade data warehouse built on the Medallion Architecture (Bronze â†’ Silver
-                            â†’
-                            Gold layers). Enables structured analytics, incremental data loads, and BI-ready data marts
-                            for business intelligence.
-                        </p>
-                    </div>
-                    <div class="project-tech">
-                        <span class="tech-pill" style="--c: #F59E0B"><i class="fas fa-database"></i> SQL Server</span>
-                        <span class="tech-pill" style="--c: #3B82F6"><i class="fab fa-python"></i> Python</span>
-                        <span class="tech-pill" style="--c: #14B8A6"><i class="fas fa-layer-group"></i> Medallion</span>
-                        <span class="tech-pill" style="--c: #EC4899"><i class="fas fa-chart-pie"></i> Analytics</span>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== CERTIFICATIONS ========== -->
-    <section id="certifications" class="section certifications">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-tag">05. Achievements</span>
-                <h2 class="section-title"><span class="accent-teal">Certifications</span></h2>
-            </div>
-            <div class="certs-grid">
-
-                <div class="cert-card glass-card reveal">
-                    <div class="cert-icon" style="--color: #F59E0B">
-                        <i class="fas fa-globe"></i>
-                    </div>
-                    <div class="cert-content">
-                        <h3>Web Development Bootcamp</h3>
-                        <p class="cert-issuer"><i class="fas fa-certificate"></i> Udemy</p>
-                        <p class="cert-desc">Comprehensive full-stack web development covering HTML, CSS, JavaScript,
-                            Node.js and databases.</p>
-                    </div>
-                    <div class="cert-badge" style="--color: #F59E0B">Verified</div>
-                </div>
-
-                <div class="cert-card glass-card reveal">
-                    <div class="cert-icon" style="--color: #3B82F6">
-                        <i class="fab fa-java"></i>
-                    </div>
-                    <div class="cert-content">
-                        <h3>Java Programming</h3>
-                        <p class="cert-issuer"><i class="fas fa-certificate"></i> NPTEL</p>
-                        <p class="cert-desc">Rigorous government-certified course covering OOP, data structures, and
-                            algorithm design in Java.</p>
-                    </div>
-                    <div class="cert-badge" style="--color: #3B82F6">Verified</div>
-                </div>
-
-                <div class="cert-card glass-card reveal">
-                    <div class="cert-icon" style="--color: #14B8A6">
-                        <i class="fas fa-database"></i>
-                    </div>
-                    <div class="cert-content">
-                        <h3>SQL Certification</h3>
-                        <p class="cert-issuer"><i class="fas fa-certificate"></i> HackerRank</p>
-                        <p class="cert-desc">Demonstrated SQL proficiency including complex queries, joins,
-                            aggregations, and database optimization.</p>
-                    </div>
-                    <div class="cert-badge" style="--color: #14B8A6">Verified</div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== CONTACT ========== -->
-    <section id="contact" class="section contact">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-tag">06. Let's Connect</span>
-                <h2 class="section-title">Get In <span class="accent-amber">Touch</span></h2>
-            </div>
-            <div class="contact-wrapper reveal">
-                <div class="contact-text">
-                    <p>
-                        I'm actively seeking opportunities in <span class="accent-purple">Data Engineering</span>, <span
-                            class="accent-teal">AI/ML</span>, and <span class="accent-amber">Full Stack
-                            Development</span>. Whether you have a project idea, job opportunity, or just want to say
-                        hello â€” my inbox is always open!
-                    </p>
-                    <div class="contact-links">
-                        <a href="mailto:saisathwik558@gmail.com" class="contact-item" id="contact-email">
-                            <div class="contact-icon" style="--color: #3B82F6"><i class="fas fa-envelope"></i></div>
+                    <!-- Coforge Card -->
+                    <div class="bg-slate-900/40 border border-slate-800 rounded-xl p-6 sm:p-8 hover:border-slate-700 transition-all hover:shadow-[0_0_20px_rgba(56,189,248,0.03)] group">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                             <div>
-                                <span class="contact-label">Email</span>
-                                <span class="contact-value">saisathwik558@gmail.com</span>
+                                <h4 class="text-xl font-bold text-slate-100 group-hover:text-sky-400 transition-colors">Data & AI Intern</h4>
+                                <p class="text-slate-400 font-medium text-sm mt-0.5">Coforge</p>
                             </div>
-                        </a>
-                        <a href="https://www.linkedin.com/in/sathwik180/" target="_blank" rel="noopener noreferrer"
-                            class="contact-item" id="contact-linkedin">
-                            <div class="contact-icon" style="--color: #14B8A6"><i class="fab fa-linkedin"></i></div>
-                            <div>
-                                <span class="contact-label">LinkedIn</span>
-                                <span class="contact-value">linkedin.com/in/sathwik180</span>
-                            </div>
-                        </a>
-                        <a href="https://github.com/Sai-Sathwik2718" target="_blank" rel="noopener noreferrer"
-                            class="contact-item" id="contact-github">
-                            <div class="contact-icon" style="--color: #F59E0B"><i class="fab fa-github"></i></div>
-                            <div>
-                                <span class="contact-label">GitHub</span>
-                                <span class="contact-value">github.com/Sai-Sathwik2718</span>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-                <div class="contact-visual">
-                    <div class="contact-card glass-card">
-                        <div class="contact-card-header">
-                            <div class="dot red"></div>
-                            <div class="dot yellow"></div>
-                            <div class="dot green"></div>
+                            <span class="font-mono text-xs text-slate-400 bg-slate-900 border border-slate-800 px-3 py-1 rounded-md self-start sm:self-center">
+                                Dec 2025 – Feb 2026
+                            </span>
                         </div>
-                        <pre class="contact-code"><code><span class="code-keyword">const</span> <span class="code-var">developer</span> = {
-  <span class="code-prop">name</span>: <span class="code-string">"Sathwik"</span>,
-  <span class="code-prop">role</span>: <span class="code-string">"Data & AI Dev"</span>,
-  <span class="code-prop">open</span>: <span class="code-bool">true</span>,
-  <span class="code-prop">skills</span>: [
-    <span class="code-string">"Python"</span>, <span class="code-string">"Java"</span>,
-    <span class="code-string">"SQL"</span>, <span class="code-string">"PySpark"</span>
-  ],
-  <span class="code-prop">contact</span>: <span class="code-fn">() =&gt;</span> {
-    <span class="code-keyword">return</span> <span class="code-string">"Let's build!"</span>
-  }
-};</code></pre>
+
+                        <ul class="space-y-3 text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+                            <li class="flex items-start gap-3">
+                                <span class="text-sky-400 font-mono text-xs mt-1">01</span>
+                                <span><strong class="text-slate-100">Computer Vision & OCR Pipelines:</strong> Designed and executed Python-based document processing pipelines using image preprocessing techniques to extract structured data from handwritten and scanned files.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-sky-400 font-mono text-xs mt-1">02</span>
+                                <span><strong class="text-slate-100">Data Integration & Analytics:</strong> Preprocessed extracted document datasets and integrated cleansed outputs directly into enterprise SQL systems to support downstream reporting and analytics.</span>
+                            </li>
+                        </ul>
+
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-800/60">
+                            <span class="font-mono text-xs text-slate-400 bg-slate-950 border border-slate-800/80 px-2.5 py-1 rounded-md">Python</span>
+                            <span class="font-mono text-xs text-slate-400 bg-slate-950 border border-slate-800/80 px-2.5 py-1 rounded-md">OCR</span>
+                            <span class="font-mono text-xs text-slate-400 bg-slate-950 border border-slate-800/80 px-2.5 py-1 rounded-md">OpenCV</span>
+                            <span class="font-mono text-xs text-slate-400 bg-slate-950 border border-slate-800/80 px-2.5 py-1 rounded-md">SQL Integration</span>
+                            <span class="font-mono text-xs text-slate-400 bg-slate-950 border border-slate-800/80 px-2.5 py-1 rounded-md">ETL Pipelines</span>
+                        </div>
                     </div>
+
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ========== FOOTER ========== -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <p>Designed & Built with <span class="accent-purple">â™¥</span> by <span class="accent-teal">Poduri
-                        Sesha
-                        Sai Sathwik</span></p>
-                <p class="footer-sub">Â© 2024 All rights reserved.</p>
+        <!-- FEATURED PROJECTS SECTION -->
+        <section id="projects" class="py-20 border-b border-slate-900/60">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="mb-12">
+                    <h2 class="text-xs font-mono uppercase tracking-widest text-sky-400 mb-2">03. Portfolio</h2>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-slate-100">Featured Technical Projects</h3>
+                </div>
+
+                <!-- 3 Core Projects Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                    
+                    <!-- Project 1: MindMate -->
+                    <div class="bg-slate-900/40 border border-slate-800 rounded-xl p-6 flex flex-col justify-between hover:border-slate-700 hover:shadow-[0_0_15px_rgba(56,189,248,0.05)] transition-all group">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-10 h-10 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-sky-400 group-hover:border-sky-500/40 transition-colors">
+                                    <i class="fas fa-brain text-base"></i>
+                                </div>
+                                <a href="https://github.com/Sai-Sathwik2718" target="_blank" class="text-slate-400 hover:text-slate-100 transition-colors">
+                                    <i class="fab fa-github text-lg"></i>
+                                </a>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-100 group-hover:text-sky-400 transition-colors mb-2">MindMate AI</h4>
+                            <p class="text-xs font-mono text-sky-400 mb-3">Context-Aware Mental Health Assistant</p>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                                AI-powered conversational platform providing real-time emotional support. Built with a Node.js backend integrating Groq API and Gemini API for intelligent response generation, paired with Firebase Auth and MySQL session management.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 pt-4 border-t border-slate-800/60">
+                            <span class="font-mono text-[11px] text-slate-400 bg-slate-950 border border-slate-800/80 px-2 py-0.5 rounded">React.js</span>
+                            <span class="font-mono text-[11px] text-slate-400 bg-slate-950 border border-slate-800/80 px-2 py-0.5 rounded">Node.js</span>
+                            <span class="font-mono text-[11px] text-slate-400 bg-slate-950 border border-slate-800/80 px-2 py-0.5 rounded">MySQL</span>
+                            <span class="font-mono text-[11px] text-slate-400 bg-slate-950 border border-slate-800/80 px-2 py-0.5 rounded">Gemini API</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: Data Warehouse -->
+                    <div class="bg-slate-900/40 border border-slate-800 rounded-xl p-6 flex flex-col justify-between hover:border-slate-700 hover:shadow-[0_0_15px_rgba(56,189,248,0.05)] transition-all group">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-10 h-10 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-sky-400 group-hover:border-sky-500/40 transition-colors">
+                                    <i class="fas fa-layer-group text-base"></i>
+                                </div>
+                                <a href="https://github.com/Sai-Sathwik2718" target="_blank" class="text-slate-400 hover:text-slate-100 transition-colors">
+                                    <i class="fab fa-github text-lg"></i>
+                                </a>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-100 group-hover:text-sky-400 transition-colors mb-2">Data Warehouse Platform</h4>
+                            <p class="text-xs font-mono text-sky-400 mb-3">Medallion Architecture & Analytics</p>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                                Architected an enterprise data warehouse using Medallion Architecture (Bronze, Silver, Gold layers) for robust data ingestion and transformation. Implemented Star Schema modeling in SQL Server to optimize analytical workloads and query performance.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 pt-4 border-t border-slate-800/60">
+                            <span class="font-mono text-[11px] text-slate-400 bg-slate-950 border border-slate-800/80 px-2 py-0.5 rounded">SQL Server</span>
+                            <span class="font-mono text-[11px] text-slate-400 bg-slate-950 border border-slate-800/80 px-2 py-0.5 rounded">ETL Pipelines</span>
+                            <span class="font-mono text-[11px] text-slate-400 bg-slate-950 border border-slate-800/80 px-2 py-0.5 rounded">Star Schema</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: OCR Engine -->
+                    <div class="bg-slate-900/40 border border-slate-800 rounded-xl p-6 flex flex-col justify-between hover:border-slate-700 hover:shadow-[0_0_15px_rgba(56,189,248,0.05)] transition-all group">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-10 h-10 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-sky-400 group-hover:border-sky-500/40 transition-colors">
+                                    <i class="fas fa-file-invoice text-base"></i>
+                                </div>
+                                <a href="https://github.com/Sai-Sathwik2718" target="_blank" class="text-slate-400 hover:text-slate-100 transition-colors">
+                                    <i class="fab fa-github text-lg"></i>
+                                </a>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-100 group-hover:text-sky-400 transition-colors mb-2">OCR Document Pipeline</h4>
+                            <p class="text-xs font-mono text-sky-400 mb-3">Automated Computer Vision System</p>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                                Built an automated computer vision extraction system for physical scans and images. Applied advanced OpenCV preprocessing (binarization, noise reduction) integrated with Tesseract OCR to achieve high text recognition accuracy.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 pt-4 border-t border-slate-800/60">
+                            <span class="font-mono text-[11px] text-slate-400 bg-slate-950 border border-slate-800/80 px-2 py-0.5 rounded">Python</span>
+                            <span class="font-mono text-[11px] text-slate-400 bg-slate-950 border border-slate-800/80 px-2 py-0.5 rounded">OpenCV</span>
+                            <span class="font-mono text-[11px] text-slate-400 bg-slate-950 border border-slate-800/80 px-2 py-0.5 rounded">Tesseract OCR</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Additional Projects Sub-Grid -->
+                <div>
+                    <h4 class="text-sm font-mono uppercase tracking-wider text-slate-400 mb-4">Additional Projects & Hackathons</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        
+                        <div class="bg-slate-900/30 border border-slate-800/80 rounded-lg p-4 hover:border-slate-700 transition-all">
+                            <span class="text-[10px] font-mono uppercase text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2 py-0.5 rounded">Hackathon</span>
+                            <h5 class="text-sm font-bold text-slate-200 mt-2 mb-1">AI Fraud Detection</h5>
+                            <p class="text-xs text-slate-400 leading-normal mb-3">Real-time transaction telemetry analysis for anomaly detection.</p>
+                            <p class="font-mono text-[11px] text-slate-400">Python • ML • REST APIs</p>
+                        </div>
+
+                        <div class="bg-slate-900/30 border border-slate-800/80 rounded-lg p-4 hover:border-slate-700 transition-all">
+                            <span class="text-[10px] font-mono uppercase text-slate-400 bg-slate-900 border border-slate-800 px-2 py-0.5 rounded">Computer Vision</span>
+                            <h5 class="text-sm font-bold text-slate-200 mt-2 mb-1">Garbage Classification CNN</h5>
+                            <p class="text-xs text-slate-400 leading-normal mb-3">Deep learning vision model categorizing organic vs recyclable waste.</p>
+                            <p class="font-mono text-[11px] text-slate-400">PyTorch • CNN • OpenCV</p>
+                        </div>
+
+                        <div class="bg-slate-900/30 border border-slate-800/80 rounded-lg p-4 hover:border-slate-700 transition-all">
+                            <span class="text-[10px] font-mono uppercase text-slate-400 bg-slate-900 border border-slate-800 px-2 py-0.5 rounded">Web App</span>
+                            <h5 class="text-sm font-bold text-slate-200 mt-2 mb-1">FinanSmart Dashboard</h5>
+                            <p class="text-xs text-slate-400 leading-normal mb-3">Interactive personal finance telemetry platform with budget insights.</p>
+                            <p class="font-mono text-[11px] text-slate-400">React.js • Node.js • MongoDB</p>
+                        </div>
+
+                    </div>
+                </div>
+
             </div>
-            <a href="#hero" class="back-to-top" id="back-to-top" aria-label="Back to top">
-                <i class="fas fa-chevron-up"></i>
-            </a>
-        </div>
-    </footer>
+        </section>
 
-    <script src="main.js"></script>
+        <!-- TECHNICAL SKILLS STACK -->
+        <section id="skills" class="py-20 border-b border-slate-900/60">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="mb-12">
+                    <h2 class="text-xs font-mono uppercase tracking-widest text-sky-400 mb-2">04. Competencies</h2>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-slate-100">Technical Skills Stack</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <!-- Languages -->
+                    <div class="bg-slate-900/40 border border-slate-800 rounded-xl p-6">
+                        <h4 class="text-sm font-mono uppercase tracking-wider text-slate-200 mb-4 pb-2 border-b border-slate-800 flex items-center gap-2">
+                            <i class="fas fa-code text-sky-400"></i> Languages
+                        </h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="font-mono text-xs text-slate-300 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-md">Python</span>
+                            <span class="font-mono text-xs text-slate-300 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-md">Java</span>
+                            <span class="font-mono text-xs text-slate-300 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-md">SQL</span>
+                            <span class="font-mono text-xs text-slate-300 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-md">C</span>
+                        </div>
+                    </div>
+
+                    <!-- Frontend & Backend -->
+                    <div class="bg-slate-900/40 border border-slate-800 rounded-xl p-6">
+                        <h4 class="text-sm font-mono uppercase tracking-wider text-slate-200 mb-4 pb-2 border-b border-slate-800 flex items-center gap-2">
+                            <i class="fas fa-layer-group text-sky-400"></i> Full-Stack
+                        </h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="font-mono text-xs text-slate-300 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-md">React.js</span>
+                            <span class="font-mono text-xs text-slate-300 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-md">Next.js</span>
+                            <span class="font-mono text-xs text-slate-300 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-md">Node.js</span>
+                            <span class="font-mono text-xs text-slate-300 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-md">Express.js</span>
+                            <span class="font-mono text-xs text-slate-300 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-md">Tailwind CSS</span>
+                        </div>
+                    </div>
+
+                    <!-- AI & Data -->
+                    <div class="bg-slate-900/40 border border-slate-800 rounded-xl p-6">
+                        <h4 class="text-sm font-mono uppercase tracking-wider text-slate-200 mb-4 pb-2 border-b border-slate-800 flex items-center gap-2">
+                            <i class="fas fa-brain text-sky-400"></i> AI & Data
+                        </h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="font-mono text-xs text-slate-300 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-md">OpenClaw Agents</span>
+                            <span class="font-mono text-xs text-slate-300 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-md">OpenCV</span>
+                            <span class="font-mono text-xs text-slate-300 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-md">Tesseract OCR</span>
+                            <span class="font-mono text-xs text-slate-300 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-md">Medallion Arch</span>
+                            <span class="font-mono text-xs text-slate-300 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-md">ETL Pipelines</span>
+                        </div>
+                    </div>
+
+                    <!-- Infrastructure & Tools -->
+                    <div class="bg-slate-900/40 border border-slate-800 rounded-xl p-6">
+                        <h4 class="text-sm font-mono uppercase tracking-wider text-slate-200 mb-4 pb-2 border-b border-slate-800 flex items-center gap-2">
+                            <i class="fas fa-database text-sky-400"></i> Databases & Tools
+                        </h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="font-mono text-xs text-slate-300 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-md">MySQL</span>
+                            <span class="font-mono text-xs text-slate-300 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-md">SQL Server</span>
+                            <span class="font-mono text-xs text-slate-300 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-md">MongoDB</span>
+                            <span class="font-mono text-xs text-slate-300 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-md">Firebase</span>
+                            <span class="font-mono text-xs text-slate-300 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-md">PM2 / VPS</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- EDUCATION & CERTIFICATIONS -->
+        <section id="education" class="py-20 border-b border-slate-900/60">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    
+                    <!-- Education Column -->
+                    <div class="lg:col-span-5">
+                        <h2 class="text-xs font-mono uppercase tracking-widest text-sky-400 mb-2">05. Academics</h2>
+                        <h3 class="text-2xl font-bold text-slate-100 mb-6">Education</h3>
+
+                        <div class="bg-slate-900/40 border border-slate-800 rounded-xl p-6">
+                            <span class="font-mono text-xs text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2.5 py-0.5 rounded inline-block mb-3">Sep 2023 – Present</span>
+                            <h4 class="text-lg font-bold text-slate-100 mb-1">BV Raju Institute of Technology</h4>
+                            <p class="text-sm text-slate-300 mb-4">B.Tech in Computer Science and Engineering</p>
+                            <div class="flex items-center gap-3 pt-4 border-t border-slate-800/60 text-xs font-mono text-slate-400">
+                                <span>Location: Narsapur, Telangana</span>
+                                <span>•</span>
+                                <span class="text-slate-100 font-bold">CGPA: 9.09 / 10</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Certifications Column -->
+                    <div class="lg:col-span-7">
+                        <h2 class="text-xs font-mono uppercase tracking-widest text-sky-400 mb-2">06. Verifications</h2>
+                        <h3 class="text-2xl font-bold text-slate-100 mb-6">Certifications</h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            
+                            <div class="bg-slate-900/40 border border-slate-800 rounded-lg p-4 flex items-start gap-3">
+                                <i class="fab fa-aws text-xl text-sky-400 mt-1"></i>
+                                <div>
+                                    <h5 class="text-sm font-bold text-slate-200">AWS Cloud Practitioner Essentials</h5>
+                                    <p class="text-xs text-slate-400 mt-0.5">Amazon Web Services (AWS)</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-900/40 border border-slate-800 rounded-lg p-4 flex items-start gap-3">
+                                <i class="fas fa-robot text-xl text-sky-400 mt-1"></i>
+                                <div>
+                                    <h5 class="text-sm font-bold text-slate-200">Salesforce Agentforce</h5>
+                                    <p class="text-xs text-slate-400 mt-0.5">Salesforce</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-900/40 border border-slate-800 rounded-lg p-4 flex items-start gap-3">
+                                <i class="fas fa-database text-xl text-sky-400 mt-1"></i>
+                                <div>
+                                    <h5 class="text-sm font-bold text-slate-200">SQL Certification</h5>
+                                    <p class="text-xs text-slate-400 mt-0.5">HackerRank</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-900/40 border border-slate-800 rounded-lg p-4 flex items-start gap-3">
+                                <i class="fas fa-laptop-code text-xl text-sky-400 mt-1"></i>
+                                <div>
+                                    <h5 class="text-sm font-bold text-slate-200">Complete Web Development</h5>
+                                    <p class="text-xs text-slate-400 mt-0.5">Udemy Bootcamp</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER & CONTACT -->
+        <footer class="py-16 bg-slate-950">
+            <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs font-mono text-slate-400">
+                <div>
+                    <p class="text-slate-300 font-bold">Poduri Sesha Sai Sathwik</p>
+                    <p class="mt-1 text-slate-400">saisathwik558@gmail.com • +91-8977176804</p>
+                </div>
+                <div class="flex items-center gap-6">
+                    <a href="https://github.com/Sai-Sathwik2718" target="_blank" class="hover:text-sky-400 transition-colors">GitHub</a>
+                    <a href="https://www.linkedin.com/in/sathwik180/" target="_blank" class="hover:text-sky-400 transition-colors">LinkedIn</a>
+                    <a href="mailto:saisathwik558@gmail.com" class="hover:text-sky-400 transition-colors">Email</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
 </body>
 
 </html>

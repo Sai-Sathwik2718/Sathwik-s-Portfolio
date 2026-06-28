@@ -1,232 +1,156 @@
 /* ============================================
-   MAIN.JS â€” Portfolio Interactions
+   MAIN.JS — Senior Motion UX & Interactive Telemetry
    ============================================ */
 
-// ---- NAV SCROLL ----
-const navbar = document.getElementById('navbar');
-const hamburger = document.getElementById('hamburger');
-const navLinks = document.getElementById('nav-links');
+document.addEventListener('DOMContentLoaded', () => {
 
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 30) {
-    navbar.classList.add('scrolled');
-  } else {
-    navbar.classList.remove('scrolled');
-  }
-});
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-hamburger.addEventListener('click', () => {
-  navLinks.classList.toggle('open');
-  hamburger.classList.toggle('active');
-});
-
-// Close mobile nav on link click
-document.querySelectorAll('.nav-link').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    hamburger.classList.remove('active');
-  });
-});
-
-// ---- TYPED TEXT EFFECT ----
-const typedEl = document.getElementById('typed-text');
-const phrases = [
-  'Data & AI Enthusiast',
-  'Full Stack Developer',
-  'Data Analytics Learner',
-];
-let phraseIndex = 0, charIndex = 0, isDeleting = false;
-
-function type() {
-  const current = phrases[phraseIndex];
-  if (isDeleting) {
-    typedEl.textContent = current.substring(0, charIndex - 1);
-    charIndex--;
-    if (charIndex === 0) {
-      isDeleting = false;
-      phraseIndex = (phraseIndex + 1) % phrases.length;
-      setTimeout(type, 400);
-      return;
+  // 1. GLOBAL SECTION REVEAL (FADE UP & UNBLUR)
+  const style = document.createElement('style');
+  style.textContent = `
+    .motion-reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      filter: blur(5px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), 
+                  transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), 
+                  filter 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    setTimeout(type, 60);
-  } else {
-    typedEl.textContent = current.substring(0, charIndex + 1);
-    charIndex++;
-    if (charIndex === current.length) {
-      isDeleting = true;
-      setTimeout(type, 2000);
-      return;
+    .motion-reveal.motion-active {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0px);
     }
-    setTimeout(type, 90);
-  }
-}
-setTimeout(type, 600);
-
-// ---- INTERSECTION OBSERVER â€” Reveal + Skill Bars ----
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry, i) => {
-    if (entry.isIntersecting) {
-      setTimeout(() => {
-        entry.target.classList.add('visible');
-        // Animate skill bars
-        entry.target.querySelectorAll('.skill-fill').forEach(bar => {
-          bar.style.width = bar.dataset.width + '%';
-        });
-        // Count up stats
-        entry.target.querySelectorAll('.stat-number').forEach(el => {
-          countUp(el, parseInt(el.dataset.target));
-        });
-      }, entry.target.dataset.delay || 0);
-      revealObserver.unobserve(entry.target);
+    .stagger-card {
+      opacity: 0;
+      transform: translateY(15px) scale(0.98);
+      transition: opacity 0.5s ease-out, transform 0.5s ease-out;
     }
-  });
-}, { threshold: 0.15 });
-
-// Stagger delays for grid children
-document.querySelectorAll('.skills-grid .reveal, .projects-grid .reveal, .certs-grid .reveal').forEach((el, i) => {
-  el.dataset.delay = i * 100;
-});
-
-document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-// ---- COUNT UP ANIMATION ----
-function countUp(el, target) {
-  let start = 0;
-  const duration = 1500;
-  const step = target / (duration / 16);
-  const timer = setInterval(() => {
-    start += step;
-    if (start >= target) {
-      el.textContent = target + '+';
-      clearInterval(timer);
-    } else {
-      el.textContent = Math.floor(start);
+    .stagger-card.card-active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
-  }, 16);
-}
+  `;
+  document.head.appendChild(style);
 
-// ---- PARTICLE CANVAS ----
-const canvas = document.getElementById('particles-canvas');
-const ctx = canvas.getContext('2d');
-let particles = [];
+  if (!prefersReducedMotion) {
+    const sections = document.querySelectorAll('section');
+    sections.forEach(section => section.classList.add('motion-reveal'));
 
-function resizeCanvas() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-}
-resizeCanvas();
-window.addEventListener('resize', resizeCanvas);
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('motion-active');
+          
+          // Stagger children inside grids (Projects, Skills, Certs)
+          const cards = entry.target.querySelectorAll('.grid > div');
+          cards.forEach((card, idx) => {
+            card.classList.add('stagger-card');
+            setTimeout(() => {
+              card.classList.add('card-active');
+            }, idx * 100);
+          });
 
-class Particle {
-  constructor() { this.reset(); }
-  reset() {
-    this.x = Math.random() * canvas.width;
-    this.y = Math.random() * canvas.height;
-    this.size = Math.random() * 1.5 + 0.3;
-    this.speedX = (Math.random() - 0.5) * 0.3;
-    this.speedY = (Math.random() - 0.5) * 0.3;
-    this.opacity = Math.random() * 0.4 + 0.05;
-    const colors = ['59,130,246', '20,184,166', '245,158,11'];
-    this.color = colors[Math.floor(Math.random() * colors.length)];
-    this.life = 0;
-    this.maxLife = Math.random() * 300 + 100;
+          sectionObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    sections.forEach(sec => sectionObserver.observe(sec));
   }
-  update() {
-    this.x += this.speedX;
-    this.y += this.speedY;
-    this.life++;
-    if (
-      this.x < 0 || this.x > canvas.width ||
-      this.y < 0 || this.y > canvas.height ||
-      this.life > this.maxLife
-    ) { this.reset(); }
-  }
-  draw() {
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(${this.color}, ${this.opacity})`;
-    ctx.fill();
-  }
-}
 
-// Create 80 particles
-for (let i = 0; i < 80; i++) {
-  const p = new Particle();
-  p.life = Math.random() * p.maxLife; // stagger start
-  particles.push(p);
-}
+  // 2. HERO DECODING / TYPING EFFECT
+  const typedEl = document.getElementById('typed-text');
+  if (typedEl) {
+    const phrases = [
+      'Full-Stack AI & Software Engineer',
+      'Data Platform Developer',
+      'Autonomous AI Agent Specialist'
+    ];
+    let phraseIdx = 0, charIdx = 0, isDeleting = false;
 
-// Draw connections between nearby particles
-function drawConnections() {
-  for (let i = 0; i < particles.length; i++) {
-    for (let j = i + 1; j < particles.length; j++) {
-      const dx = particles[i].x - particles[j].x;
-      const dy = particles[i].y - particles[j].y;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < 100) {
-        ctx.beginPath();
-        ctx.moveTo(particles[i].x, particles[i].y);
-        ctx.lineTo(particles[j].x, particles[j].y);
-        const alpha = (1 - dist / 100) * 0.05;
-        ctx.strokeStyle = `rgba(59,130,246,${alpha})`;
-        ctx.lineWidth = 0.5;
-        ctx.stroke();
+    function typeEffect() {
+      const current = phrases[phraseIdx];
+      if (isDeleting) {
+        typedEl.textContent = current.substring(0, charIdx - 1);
+        charIdx--;
+        if (charIdx === 0) {
+          isDeleting = false;
+          phraseIdx = (phraseIdx + 1) % phrases.length;
+          setTimeout(typeEffect, 400);
+          return;
+        }
+        setTimeout(typeEffect, 40);
+      } else {
+        typedEl.textContent = current.substring(0, charIdx + 1);
+        charIdx++;
+        if (charIdx === current.length) {
+          isDeleting = true;
+          setTimeout(typeEffect, 2200);
+          return;
+        }
+        setTimeout(typeEffect, 75);
       }
     }
+    setTimeout(typeEffect, 500);
   }
-}
 
-function animateParticles() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  particles.forEach(p => { p.update(); p.draw(); });
-  drawConnections();
-  requestAnimationFrame(animateParticles);
-}
-animateParticles();
+  // 3. NEURAL NETWORK TELEMETRY CANVAS
+  const canvas = document.getElementById('particles-canvas');
+  if (canvas && !prefersReducedMotion) {
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
 
-// ---- ACTIVE NAV LINK on scroll ----
-const sections = document.querySelectorAll('section[id]');
-const navLinksList = document.querySelectorAll('.nav-link');
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
 
-window.addEventListener('scroll', () => {
-  const scrollY = window.scrollY;
-  sections.forEach(section => {
-    const top = section.offsetTop - 100;
-    const bottom = top + section.offsetHeight;
-    if (scrollY >= top && scrollY < bottom) {
-      navLinksList.forEach(link => link.classList.remove('active'));
-      const activeLink = document.querySelector(`.nav-link[href="#${section.id}"]`);
-      if (activeLink) activeLink.classList.add('active');
+    const nodes = Array.from({ length: 45 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      radius: Math.random() * 1.5 + 1
+    }));
+
+    function drawNeuralNetwork() {
+      ctx.clearRect(0, 0, width, height);
+
+      nodes.forEach(node => {
+        node.x += node.vx;
+        node.y += node.vy;
+
+        if (node.x < 0 || node.x > width) node.vx *= -1;
+        if (node.y < 0 || node.y > height) node.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+        ctx.fill();
+      });
+
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const dx = nodes[i].x - nodes[j].x;
+          const dy = nodes[i].y - nodes[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(nodes[i].x, nodes[i].y);
+            ctx.lineTo(nodes[j].x, nodes[j].y);
+            ctx.strokeStyle = `rgba(56, 189, 248, ${0.12 * (1 - dist / 130)})`;
+            ctx.lineWidth = 0.6;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(drawNeuralNetwork);
     }
-  });
+    drawNeuralNetwork();
+  }
+
 });
-
-// Make active nav link stand out
-const style = document.createElement('style');
-style.textContent = `.nav-link.active { color: var(--text-primary) !important; background: var(--bg-glass) !important; }`;
-document.head.appendChild(style);
-
-// ---- MOUSE GLOW effect on project cards ----
-document.querySelectorAll('.project-card').forEach(card => {
-  card.addEventListener('mousemove', (e) => {
-    const rect = card.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    card.style.setProperty('--mouse-x', `${x}%`);
-    card.style.setProperty('--mouse-y', `${y}%`);
-  });
-});
-
-// ---- SMOOTH BACK TO TOP ----
-const backToTop = document.getElementById('back-to-top');
-if (backToTop) {
-  window.addEventListener('scroll', () => {
-    backToTop.style.opacity = window.scrollY > 400 ? '1' : '0';
-    backToTop.style.pointerEvents = window.scrollY > 400 ? 'all' : 'none';
-  });
-  backToTop.style.opacity = '0';
-  backToTop.style.transition = 'opacity 0.3s';
-}
-
-console.log('%cðŸš€ Sathwik Portfolio Loaded', 'color: #8B5CF6; font-size: 16px; font-weight: bold;');
-console.log('%câœ¨ Data & AI Enthusiast | Full Stack Developer', 'color: #14B8A6; font-size: 12px;');
